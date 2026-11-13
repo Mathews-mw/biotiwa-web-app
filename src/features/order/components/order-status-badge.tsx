@@ -1,5 +1,8 @@
 import { ComponentProps } from 'react';
 import { VariantProps, tv } from 'tailwind-variants';
+import { getOrderStatusText } from '../helpers/get-order-status-text';
+
+import type { IOrderStatus } from '../types/order.types';
 
 const orderStatus = tv({
 	base: 'flex h-min w-min items-center justify-center text-nowrap rounded-sm px-2 py-px',
@@ -22,16 +25,14 @@ const orderStatus = tv({
 	},
 });
 
-interface IProps {
-	text: string;
-}
+export type StatusProps = ComponentProps<'div'> & VariantProps<typeof orderStatus>;
 
-export type StatusProps = ComponentProps<'div'> & VariantProps<typeof orderStatus> & IProps;
+export function OrderStatusBadge({ status, className, ...props }: StatusProps) {
+	const orderStatusText = getOrderStatusText({ status: status as IOrderStatus, locale: 'pt-BR' });
 
-export function OrderStatusBadge({ status, className, text, ...props }: StatusProps) {
 	return (
 		<div className={orderStatus({ status, className })} {...props}>
-			<span className="text-sm font-bold">{text}</span>
+			<span className="text-xs font-bold">{orderStatusText}</span>
 		</div>
 	);
 }

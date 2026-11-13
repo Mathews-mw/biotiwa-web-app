@@ -8,12 +8,13 @@ import { Check, Copy } from 'lucide-react';
 
 interface IProps {
 	value: string;
-	label: string;
+	label?: string;
+	iconOnly?: boolean;
 	copiedLabel?: string;
 	disabled?: boolean;
 }
 
-export function CopyButton({ value, label, copiedLabel = 'Copiado', disabled }: IProps) {
+export function CopyButton({ value, label, iconOnly = false, copiedLabel, disabled }: IProps) {
 	const [copied, setCopied] = useState(false);
 
 	async function handleCopy() {
@@ -31,7 +32,13 @@ export function CopyButton({ value, label, copiedLabel = 'Copiado', disabled }: 
 	}
 
 	return (
-		<Button type="button" variant="outline" disabled={disabled} onClick={handleCopy}>
+		<Button
+			type="button"
+			variant="outline"
+			size={iconOnly ? 'icon-sm' : 'default'}
+			disabled={disabled}
+			onClick={handleCopy}
+		>
 			{copied ? <Check /> : <Copy />}
 
 			{copied ? copiedLabel : label}

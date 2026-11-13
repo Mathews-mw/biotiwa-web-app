@@ -23,19 +23,19 @@ export function Pagination({
 }: IProps) {
 	return (
 		<div className="flex w-full items-center justify-between">
-			<span className="text-muted-foreground text-sm">Total {totalCount} registers</span>
+			<span className="text-muted-foreground text-sm">Total {totalCount} registros</span>
 
 			<div className="flex items-center gap-4">
 				{!disablePerPageLabel && (
 					<div className="text-muted-foreground text-sm font-medium">
-						Page {currentPage} of {totalPages}
+						Página {currentPage} de {totalPages}
 					</div>
 				)}
 
 				<div className="flex items-center gap-2">
 					<Button variant="outline" size="sm" onClick={() => onPageChange(1)} disabled={currentPage === 1}>
 						<ChevronsLeft />
-						<span className="sr-only">First</span>
+						<span className="sr-only">Primeira</span>
 					</Button>
 					<Button
 						variant="outline"
@@ -44,7 +44,7 @@ export function Pagination({
 						disabled={currentPage === 1}
 					>
 						<ChevronLeft />
-						<span className="sr-only">Previous page</span>
+						<span className="sr-only">Página anterior</span>
 					</Button>
 					<Button
 						variant="outline"
@@ -53,7 +53,7 @@ export function Pagination({
 						disabled={totalPages <= currentPage}
 					>
 						<ChevronRight />
-						<span className="sr-only">Next page</span>
+						<span className="sr-only">Proxima página</span>
 					</Button>
 					<Button
 						variant="outline"
@@ -62,7 +62,7 @@ export function Pagination({
 						disabled={totalPages <= currentPage}
 					>
 						<ChevronsRight />
-						<span className="sr-only">Last page</span>
+						<span className="sr-only">Última página</span>
 					</Button>
 				</div>
 			</div>

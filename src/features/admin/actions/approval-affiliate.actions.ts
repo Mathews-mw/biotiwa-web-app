@@ -1,41 +1,21 @@
 'use server';
 
-import z from 'zod';
-
 import type { IActionResponse } from '@/core/actions/action-response-type';
 
 import errorCatalog from '@/core/constants/error-catalog';
 import { getCookieHeader } from '@/lib/http/get-cookie-header';
 import { ApiExceptionsError } from '@/lib/http/api-exceptions-error';
 import { approvalAffiliateRequest } from '../http-requests/approval-affiliate.request';
-import {
-	approvalAffiliateFormSchema,
-	type IApprovalAffiliateFormInput,
-} from './form-schemas/approval-affiliate-schema';
+
+export type IApprovalAffiliateDecision = 'APPROVE' | 'REJECT';
 
 export async function approvalAffiliateAction({
 	affiliateId,
-	data,
+	decision,
 }: {
 	affiliateId: string;
-	data: IApprovalAffiliateFormInput;
+	decision: IApprovalAffiliateDecision;
 }): Promise<IActionResponse> {
-	const parseDataResult = approvalAffiliateFormSchema.safeParse(data);
-
-	if (!parseDataResult.success) {
-		const { fieldErrors } = z.flattenError(parseDataResult.error);
-
-		return {
-			success: false,
-			message: 'Erro validação de dados',
-			data: null,
-			errorCode: null,
-			fieldErrors,
-		};
-	}
-
-	const { decision } = parseDataResult.data;
-
 	try {
 		const serverCookies = await getCookieHeader();
 
@@ -51,7 +31,7 @@ export async function approvalAffiliateAction({
 			}
 		);
 
-		const approvalStatusFormatted = decision === 'APPROVE' ? 'approved' : 'rejected';
+		const approvalStatusFormatted = decision === 'APPROVE' ? 'aprovado' : 'rejeitado';
 
 		return {
 			success: true,
@@ -67,7 +47,9 @@ export async function approvalAffiliateAction({
 			switch (error.code) {
 				case errorCatalog[400].AFFILIATE_REGISTRATION_ALREADY_REVIEWED:
 					errorMsg = 'A aprovação do afiliado já foi realizada';
-				case errorCatalog[404].USER_NOT_FOUND:
+				case errorCatalog[403].INSUFFICIENT_PERMISSION_ERROR:
+					errorMsg = 'Você não tem as devidas permissões para realizar essa ação';
+				case errorCatalog[404].AFFILIATE_NOT_FOUND:
 					errorMsg = 'Afiliado não encontrado';
 				default:
 					errorMsg = error.message;
