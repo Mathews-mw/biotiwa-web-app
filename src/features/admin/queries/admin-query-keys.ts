@@ -5,4 +5,5 @@ export const adminQueryKeys = {
 	affiliateDetails: (affiliateId: string) => [...adminQueryKeys.all, 'affiliates', 'details', affiliateId] as const,
 	commissions: () => [...adminQueryKeys.all, 'commissions'] as const,
 	orders: (...args: unknown[]) => [...adminQueryKeys.all, 'orders', ...args] as const,
+	dashboard: (days: number) => [...adminQueryKeys.all, 'dashboard', days] as const,
 };

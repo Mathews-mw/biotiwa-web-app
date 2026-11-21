@@ -1,8 +1,18 @@
+'use client';
+
 import Link from 'next/link';
 
+import { useAdminDashboardQuery } from '@/features/admin/hooks/use-admin-queries';
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { AdminErrorState } from '@/features/admin/components/admin-error-state';
+import { AdminDashboardMetrics } from '@/features/admin/components/admin-dashboard/admin-dashboard-metrics';
+import { AdminDashboardSkeleton } from '@/features/admin/components/admin-dashboard/admin-dashboard-skeleton';
+import { AdminDashboardAttention } from '@/features/admin/components/admin-dashboard/admin-dashboard-attention';
+import { AdminDashboardRecentOrders } from '@/features/admin/components/admin-dashboard/admin-dashboard-recent-orders';
 
 import { BadgeDollarSign, ShoppingBag, Users } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
 
 const adminSections = [
 	{
@@ -26,13 +36,37 @@ const adminSections = [
 ];
 
 export default function AdminPage() {
+	const dashboardQuery = useAdminDashboardQuery({ days: 30 });
+
+	if (dashboardQuery.isPending) {
+		return <AdminDashboardSkeleton />;
+	}
+
+	if (dashboardQuery.isError) {
+		return <AdminErrorState onRetry={() => dashboardQuery.refetch()} />;
+	}
+
+	const dashboard = dashboardQuery.data;
+
 	return (
 		<div className="space-y-8">
 			<div>
 				<h1 className="text-2xl font-semibold">Administração</h1>
 
-				<p className="text-muted-foreground mt-1">Gerencie as principais operações da plataforma.</p>
+				<p className="text-muted-foreground mt-1">Acompanhe e gerencie as principais operações da plataforma.</p>
 			</div>
+
+			<AdminDashboardMetrics dashboard={dashboard} />
+
+			<Separator />
+
+			<AdminDashboardAttention dashboard={dashboard} />
+
+			<Separator />
+
+			<AdminDashboardRecentOrders orders={dashboard.recent_orders} />
+
+			<Separator />
 
 			<div className="grid gap-4 md:grid-cols-3">
 				{adminSections.map((section) => {

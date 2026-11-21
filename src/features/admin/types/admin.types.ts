@@ -1,3 +1,6 @@
+import type { IOrderStatus } from '@/features/order/types/order.types';
+import type { IPaymentStatus } from '@/features/payment/types/payment.types';
+import type { ICurrencyCode } from '@/features/commerce/types/commerce-entity-types';
 import type {
 	IAffiliateCommissionStatus,
 	IAffiliateDashboardFinancial,
@@ -5,9 +8,6 @@ import type {
 	IAffiliateStatus,
 	IAffiliateType,
 } from '@/features/affiliate/types/affiliate.types';
-import { ICurrencyCode } from '@/features/commerce/types/commerce-entity-types';
-import { IOrderStatus } from '@/features/order/types/order.types';
-import { IPaymentStatus } from '@/features/payment/types/payment.types';
 
 export interface IAdminAffiliate {
 	id: string;
@@ -75,4 +75,47 @@ export interface IAdminOrder {
 	currency: ICurrencyCode;
 	created_at: Date;
 	updated_at?: Date | null;
+}
+
+export interface IAdminDashboardMoney {
+	currency: ICurrencyCode;
+	amount: number;
+}
+
+export interface IAdminDashboardRecentOrder {
+	id: string;
+	status: IOrderStatus;
+	customer: {
+		name: string | null;
+		email: string;
+	};
+	payment_status: IPaymentStatus | null;
+	total_amount: number;
+	currency: ICurrencyCode;
+	created_at: Date;
+}
+export interface IAdminDashboard {
+	period: {
+		from: string;
+		to: string;
+		days: number;
+	};
+	revenue: {
+		values: IAdminDashboardMoney[];
+		paid_payments: number;
+	};
+	orders: {
+		created: number;
+	};
+	affiliates: {
+		active: number;
+		pending: number;
+	};
+	commissions: {
+		pending: number;
+		available: number;
+		eligible: number;
+		available_amount: IAdminDashboardMoney[];
+	};
+	recent_orders: IAdminDashboardRecentOrder[];
 }

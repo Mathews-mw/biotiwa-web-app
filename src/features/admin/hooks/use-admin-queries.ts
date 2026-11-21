@@ -16,6 +16,7 @@ import { listAdminAffiliatesRequest } from '../http-requests/list-admin-affiliat
 import { getAdminAffiliateDetailsRequest } from '../http-requests/get-admin-affiliate-details.request';
 import { listAdminAffiliateCommissionsRequest } from '../http-requests/list-admin-affiliate-commissions.request';
 import { releaseEligibleAffiliateCommissionsAction } from '../actions/release-eligible-affiliate-commissions.actions';
+import { getAdminDashboardRequest } from '../http-requests/get-admin-dashboard.request';
 
 export function useAdminAffiliatesQuery(params: {
 	page?: number;
@@ -104,6 +105,14 @@ export function useAdminOrdersQuery(params: {
 				createdTo: params.createdTo,
 			}),
 		placeholderData: keepPreviousData,
+	});
+}
+
+export function useAdminDashboardQuery({ days = 30 }: { days?: number }) {
+	return useQuery({
+		queryKey: adminQueryKeys.dashboard(days),
+		queryFn: () => getAdminDashboardRequest({ days }),
+		staleTime: 30_000,
 	});
 }
 
