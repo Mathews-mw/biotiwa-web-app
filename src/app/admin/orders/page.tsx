@@ -9,7 +9,6 @@ import type { IAdminOrder } from '@/features/admin/types/admin.types';
 import { useAdminOrdersQuery } from '@/features/admin/hooks/use-admin-queries';
 
 import { Pagination } from '@/components/pagination';
-import { BackButton } from '@/components/back-button';
 import { AdminOrdersTable } from '@/features/admin/components/admin-orders-table/admin-orders-table';
 import { AdminOrderTableFilters } from '@/features/admin/components/admin-orders-table/admin-order-table-filters';
 import { AdminOrderDetailsSheet } from '@/features/admin/components/admin-orders-table/order-details-sheet/admin-order-details-sheet';
@@ -49,10 +48,7 @@ export default function AdminOrdersPage() {
 	return (
 		<>
 			<div className="space-y-6">
-				<div className="flex w-full items-center justify-between">
-					<h1 className="text-2xl font-semibold">Pedidos</h1>
-					<BackButton />
-				</div>
+				<h1 className="text-2xl font-semibold">Pedidos</h1>
 
 				<AdminOrderTableFilters isFetching={ordersQuery.isFetching} />
 

@@ -21,7 +21,8 @@ import {
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
-import { Handshake, Loader2, LogOut, Package, ShoppingBag, UserRound } from 'lucide-react';
+import { IconUserShield } from '@tabler/icons-react';
+import { Handshake, Loader2, LogOut, Package, ShoppingBag, User } from 'lucide-react';
 
 export function UserMenu() {
 	const router = useRouter();
@@ -116,7 +117,7 @@ export function UserMenu() {
 
 				<DropdownMenuItem asChild className="cursor-pointer">
 					<Link href="/account/profile">
-						<UserRound className="size-4" />
+						<User className="size-4" />
 						Minha conta
 					</Link>
 				</DropdownMenuItem>
@@ -134,6 +135,15 @@ export function UserMenu() {
 						Portal do afiliado
 					</Link>
 				</DropdownMenuItem>
+
+				{user.role === 'ADMIN' && (
+					<DropdownMenuItem asChild className="cursor-pointer">
+						<Link href="/admin">
+							<IconUserShield className="size-4" />
+							Portal do ADMIN
+						</Link>
+					</DropdownMenuItem>
+				)}
 
 				<DropdownMenuItem onClick={handleLogout} disabled={logoutMutation.isPending} variant="destructive">
 					{logoutMutation.isPending ? <Loader2 className="size-4 animate-spin" /> : <LogOut className="size-4" />}

@@ -11,7 +11,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/co
 
 import { Menu, Store } from 'lucide-react';
 
-export function AdminHeader() {
+export function CommonHeader() {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 
 	return (

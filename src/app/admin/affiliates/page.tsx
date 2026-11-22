@@ -16,7 +16,6 @@ import { RejectAffiliateDialog } from '@/features/admin/components/admin-affilia
 import { ApproveAffiliateDialog } from '@/features/admin/components/admin-affiliates-table/approve-affiliate-dialog';
 import { AdminAffiliateTableFilters } from '@/features/admin/components/admin-affiliates-table/admin-affiliate-table-filters';
 import { AdminAffiliateDetailsSheet } from '@/features/admin/components/admin-affiliates-table/affiliate-details-sheet/admin-affiliate-details-sheet';
-import { BackButton } from '@/components/back-button';
 
 export default function AdminAffiliatesPage() {
 	const searchParams = useSearchParams();
@@ -71,10 +70,7 @@ export default function AdminAffiliatesPage() {
 		<>
 			<div className="space-y-6">
 				<div>
-					<div className="flex w-full items-center justify-between">
-						<h1 className="text-2xl font-semibold">Afiliados</h1>
-						<BackButton />
-					</div>
+					<h1 className="text-2xl font-semibold">Afiliados</h1>
 
 					<p className="text-muted-foreground text-sm">Gerencie os participantes do programa de afiliados.</p>
 				</div>

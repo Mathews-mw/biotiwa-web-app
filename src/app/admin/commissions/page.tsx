@@ -17,7 +17,6 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { AffiliateCommissionStatusBadge } from '@/features/affiliate/components/affiliate-commission-status-badge';
-import { BackButton } from '@/components/back-button';
 
 const PER_PAGE = 20;
 
@@ -58,11 +57,8 @@ export default function AdminCommissionsPage() {
 
 	return (
 		<div className="space-y-6">
-			<div className="flex flex-wrap items-start justify-between gap-4">
-				<div className="flex w-full items-center justify-between">
-					<h1 className="text-2xl font-semibold">Comissões</h1>
-					<BackButton />
-				</div>
+			<div className="flex flex-col items-start justify-between gap-4">
+				<h1 className="text-2xl font-semibold">Comissões</h1>
 
 				<p className="text-muted-foreground text-sm">Acompanhe e libere comissões do programa de afiliados.</p>
 			</div>
