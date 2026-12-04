@@ -1,4 +1,5 @@
 import { IAffiliate } from '@/features/affiliate/types/affiliate.types';
+import { IUserRole } from '@/features/auth/types/auth-api-types';
 import { IMarketCode } from '@/features/commerce/types/commerce-entity-types';
 
 export interface IUser {
@@ -7,7 +8,7 @@ export interface IUser {
 	email: string;
 	email_verified: boolean;
 	image?: string | null;
-	role: string;
+	role: IUserRole;
 	created_at: Date;
 }
 

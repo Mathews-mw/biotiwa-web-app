@@ -1,7 +1,11 @@
-import { Badge } from '@/components/ui/badge';
-import { IAffiliateStatus } from '../types/affiliate.types';
+import { cn } from 'cn';
+import { cva, type VariantProps } from 'class-variance-authority';
 
-interface IProps {
+import type { IAffiliateStatus } from '../types/affiliate.types';
+
+import { Badge } from '@/components/ui/badge';
+
+interface IProps extends React.ComponentProps<'span'>, VariantProps<typeof badgeVariants> {
 	status: IAffiliateStatus;
 }
 
@@ -10,16 +14,32 @@ const labels: Record<IAffiliateStatus, string> = {
 	PENDING: 'Em análise',
 	SUSPENDED: 'Suspenso',
 	INACTIVE: 'Inativo',
+	REJECT: 'Rejeitado',
 };
 
-export function AffiliateStatusBadge({ status }: IProps) {
-	if (status === 'SUSPENDED') {
+const badgeVariants = cva('', {
+	variants: {
+		variant: {
+			ACTIVE: 'bg-blue-200 text-blue-600',
+			PENDING: 'bg-amber-200 text-amber-600',
+			REJECT: 'bg-orange-200 text-orange-600',
+			SUSPENDED: '',
+			INACTIVE: '',
+		},
+	},
+	defaultVariants: {
+		variant: 'ACTIVE',
+	},
+});
+
+export function AffiliateStatusBadge({ status, variant, className, ...props }: IProps) {
+	if (status === 'SUSPENDED' || status === 'INACTIVE') {
 		return <Badge variant="destructive">{labels[status]}</Badge>;
 	}
 
-	if (status === 'ACTIVE') {
-		return <Badge>{labels[status]}</Badge>;
-	}
-
-	return <Badge variant="secondary">{labels[status]}</Badge>;
+	return (
+		<Badge variant="secondary" className={cn(badgeVariants({ variant }), className)} {...props}>
+			{labels[status]}
+		</Badge>
+	);
 }

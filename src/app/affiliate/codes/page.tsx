@@ -10,7 +10,8 @@ import { AffiliateErrorState } from '@/features/affiliate/components/affiliate-e
 import { AffiliatePromotionCodeCard } from '@/features/affiliate/components/affiliate-promotion-code-card';
 import { CreateAffiliatePromotionCodeDialog } from '@/features/affiliate/components/create-affiliate-promotion-code-dialog';
 
-import { Tags } from 'lucide-react';
+import { Info, Tags } from 'lucide-react';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
 export default function AffiliateCodesPage() {
 	const dashboardQuery = useAffiliateDashboardQuery();
@@ -47,12 +48,31 @@ export default function AffiliateCodesPage() {
 			</div>
 
 			<div className="flex w-full items-center justify-between">
-				{affiliatePromotionCodeSettingsQuery.data && (
-					<p className="text-muted-foreground text-sm">
-						{affiliatePromotionCodeSettingsQuery.data.active_codes}/
-						{affiliatePromotionCodeSettingsQuery.data.settings.max_active_codes_per_affiliate} códigos ativos
-					</p>
-				)}
+				<div className="flex items-center gap-2">
+					{affiliatePromotionCodeSettingsQuery.data && (
+						<p className="text-muted-foreground">
+							{affiliatePromotionCodeSettingsQuery.data.active_codes}/{dashboardQuery.data?.promotion_codes.total}{' '}
+							códigos ativos
+						</p>
+					)}
+
+					{affiliatePromotionCodeSettingsQuery.data && (
+						<div className="flex items-center gap-1">
+							<span className="text-muted-foreground text-sm">
+								(Máx.: {affiliatePromotionCodeSettingsQuery.data.settings.max_active_codes_per_affiliate})
+							</span>
+							<Tooltip>
+								<TooltipTrigger>
+									<Info className="text-muted-foreground size-4" />
+								</TooltipTrigger>
+								<TooltipContent>
+									Representa a quantidade máxima de códigos criados (independente de estar ativo ou não) que um afiliado
+									pode ter
+								</TooltipContent>
+							</Tooltip>
+						</div>
+					)}
+				</div>
 
 				{affiliatePromotionCodeSettingsQuery.data && (
 					<CreateAffiliatePromotionCodeDialog

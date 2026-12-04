@@ -1,4 +1,4 @@
-import { IOrderStatus } from '../types/order.types';
+import type { IOrderStatus } from '../types/order.types';
 
 export function getOrderStatusText({
 	status,
@@ -9,7 +9,7 @@ export function getOrderStatusText({
 }): string {
 	switch (status) {
 		case 'PENDING_PAYMENT':
-			return locale === 'pt-BR' ? 'Pagamento pendente' : 'Pending payment';
+			return locale === 'pt-BR' ? 'Pendente' : 'Pending';
 
 		case 'PAID':
 			return locale === 'pt-BR' ? 'Pago' : 'Paid';
@@ -30,9 +30,9 @@ export function getOrderStatusText({
 			return locale === 'pt-BR' ? 'Reembolsado' : 'Refunded';
 
 		case 'PAYMENT_FAILED':
-			return locale === 'pt-BR' ? 'Pagamento falhou' : 'Payment failed';
+			return locale === 'pt-BR' ? 'Falhou' : 'Failed';
 
 		default:
-			return locale === 'pt-BR' ? 'Pagamento pendente' : 'Pending payment';
+			return locale === 'pt-BR' ? 'Pendente' : 'Pending';
 	}
 }

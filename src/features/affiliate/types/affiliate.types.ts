@@ -3,7 +3,7 @@ import type { ICurrencyCode, IMarketCode } from '@/features/commerce/types/comme
 import type { IPromotionCodeDetails, IPromotionDiscountType } from '@/features/promotion/types/promotion.types';
 
 export type IAffiliateType = 'PROMOTER' | 'RESELLER';
-export type IAffiliateStatus = 'PENDING' | 'ACTIVE' | 'SUSPENDED' | 'INACTIVE';
+export type IAffiliateStatus = 'PENDING' | 'ACTIVE' | 'SUSPENDED' | 'REJECT' | 'INACTIVE';
 export type IAffiliateCommissionStatus = 'PENDING' | 'AVAILABLE' | 'PAID' | 'CANCELED';
 
 export interface IAffiliate {
@@ -15,8 +15,7 @@ export interface IAffiliate {
 	updated_at?: Date | null;
 }
 
-export interface IAffiliateDetails {
-	affiliate: IAffiliate;
+export interface IAffiliateDetails extends IAffiliate {
 	user: IUser;
 }
 

@@ -6,6 +6,7 @@ import type { IMarketCode } from '@/features/commerce/types/commerce-entity-type
 import { affiliateQueryKeys } from '../queries/affiliate-query-keys';
 import { registerAffiliateAction } from '../actions/register-affiliate.actions';
 import { listingAffiliatesRequest } from '../http-requests/listing-affiliates.request';
+import { getAffiliateDetailsRequest } from '../http-requests/get-affiliate-details.request';
 import { createOwnAffiliatePromotionCodeAction } from '../actions/create-own-affiliate-promotion-code.actions';
 import { getAffiliatePromotionCodeSettingsRequest } from '../http-requests/get-affiliate-promotion-code-settings.request';
 
@@ -28,6 +29,17 @@ export function useAffiliatesQuery(params: {
 				perPage: params.perPage,
 				search: params.search,
 				status: params.status,
+			}),
+		placeholderData: keepPreviousData,
+	});
+}
+
+export function useAffiliateDetailsQuery(affiliateId: string) {
+	return useQuery({
+		queryKey: affiliateQueryKeys.details(affiliateId),
+		queryFn: () =>
+			getAffiliateDetailsRequest({
+				affiliateId,
 			}),
 		placeholderData: keepPreviousData,
 	});

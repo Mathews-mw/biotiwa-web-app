@@ -37,6 +37,10 @@ export interface IFormatDateInput {
 	 * Se omitido, a função tentará detectar automaticamente se o input original possui horário.
 	 */
 	includeTime?: boolean;
+	/**
+	 * Força a exibição ou ocultação da label.
+	 */
+	includeLabel?: boolean;
 }
 
 interface IFormatDateResult {
@@ -49,6 +53,11 @@ interface IFormatDateResult {
 	 * A string contendo o horário formatado (HH:mm:ss) caso esteja presente no input, ou `null` caso contrário.
 	 */
 	time: string | null;
+
+	/**
+	 * A string contendo label para acessibilidade. Retorna o formato da data e hora por extenso caso presente no input, ou `null` caso contrário
+	 */
+	label: string | null;
 
 	/**
 	 * O dia da semana correspondente à data, adaptado à abreviação e ao idioma:
@@ -76,7 +85,13 @@ interface IFormatDateResult {
  * // Resultado: { date: "21 de out de 2026", time: "08:02:17", weekDay: "Qua" }
  * ```
  */
-export function dateFormatter({ date, locale, abbreviation, includeTime }: IFormatDateInput): IFormatDateResult {
+export function dateFormatter({
+	date,
+	locale = 'pt-BR',
+	abbreviation = 'short',
+	includeTime,
+	includeLabel,
+}: IFormatDateInput): IFormatDateResult {
 	// Normaliza o locale para o formato aceito pelo dayjs ('pt-br' ou 'en')
 	const dayjsLocale = locale === 'pt-BR' ? 'pt-br' : 'en';
 	const parsedDate = dayjs(date).locale(dayjsLocale);
@@ -93,6 +108,17 @@ export function dateFormatter({ date, locale, abbreviation, includeTime }: IForm
 
 	// Formatação da Hora
 	const time = shouldShowTime ? parsedDate.format('HH:mm:ss') : null;
+
+	// Formatação da label
+
+	let label: string | null = null;
+
+	if (includeLabel) {
+		label =
+			locale === 'pt-BR'
+				? parsedDate.format(' DD MMMM [de] YYYY  [às] HH:mm')
+				: parsedDate.format('MMMM DD, YYYY [at] HH:mm');
+	}
 
 	// Formatação da Data e Dia da Semana com base no tipo de abreviação e locale
 	let formattedDate = '';
@@ -137,6 +163,7 @@ export function dateFormatter({ date, locale, abbreviation, includeTime }: IForm
 	return {
 		date: formattedDate,
 		time,
+		label,
 		weekDay,
 	};
 }

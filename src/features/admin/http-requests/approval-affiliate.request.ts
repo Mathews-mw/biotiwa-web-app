@@ -1,5 +1,6 @@
 import { clientApi } from '@/lib/http/client-api';
-import type { IAffiliateStatus } from '../types/affiliate.types';
+
+import type { IAffiliateStatus } from '@/features/affiliate/types/affiliate.types';
 
 interface IRequest {
 	affiliateId: string;
@@ -23,7 +24,7 @@ export async function approvalAffiliateRequest(
 	const headersOptions: Record<string, string> = { ...headers };
 
 	const response = await clientApi
-		.patch(`/affiliates/${affiliateId}/approval`, {
+		.patch(`admin/affiliates/${affiliateId}/approval`, {
 			headers: headersOptions,
 			json: {
 				decision,

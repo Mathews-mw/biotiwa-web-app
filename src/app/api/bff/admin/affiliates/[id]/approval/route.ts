@@ -20,10 +20,12 @@ export async function PATCH(request: NextRequest, { params }: IParamsProps) {
 
 	const { id } = await params;
 
+	const body = await request.json();
+
 	return proxyApiRequest({
 		request,
-		apiPath: `/affiliates/${id}/approval`,
+		apiPath: `admin/affiliates/${id}/approval`,
 		method: 'PATCH',
-		body: {},
+		body,
 	});
 }
